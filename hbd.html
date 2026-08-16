@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Princess! | 2026 Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hk-pink: #ffb2d1;
+            --hk-dark-pink: #ff85b2;
+            --hk-red: #ff0044;
+            --bg-dark: #0f0f12;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Quicksand', sans-serif;
+            --font-accent: 'Pacifico', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: var(--font-main);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- Custom Kitty Cursor --- */
+        #cursor {
+            width: 30px;
+            height: 30px;
+            background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30,40 Q30,20 50,20 Q70,20 70,40 Q90,40 90,60 Q90,80 70,80 L30,80 Q10,80 10,60 Q10,40 30,40' fill='%23ffb2d1'/%3E%3Crect x='60' y='30' width='25' height='15' rx='10' fill='%23ff0044' transform='rotate(-20 60 30)'/%3E%3Ccircle cx='40' cy='55' r='3' fill='black'/%3E%3Ccircle cx='60' cy='55' r='3' fill='black'/%3E%3Ccircle cx='50' cy='62' r='2' fill='orange'/%3E%3C/svg%3E") no-repeat center;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- Background Elements --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #25101a 0%, #0f0f12 100%);
+        }
+
+        .floating-bows {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* --- Scene Management --- */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- Modern Glassmorphism Card --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--hk-pink), transparent 30%);
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-family: var(--font-accent);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--hk-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            background: var(--hk-pink);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 178, 209, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 178, 209, 0.5);
+            background: white;
+        }
+
+        /* --- Scene 1: The Gate --- */
+        .hk-logo {
+            width: 150px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 15px var(--hk-pink));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Scene 2: Interactive Letter --- */
+        .letter-text {
+            text-align: left;
+            font-size: 1.1rem;
+            height: 200px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* --- Scene 3: The Gift/Surprise --- */
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .cake-svg {
+            width: 250px;
+            filter: drop-shadow(0 0 20px var(--hk-pink));
+        }
+
+        /* --- Confetti Canvas --- */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* --- Decorations --- */
+        .bow-svg {
+            position: absolute;
+            width: 50px;
+            opacity: 0.3;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="ambient-bg"></div>
+    <canvas id="confetti"></canvas>
+    <div class="floating-bows" id="bow-container"></div>
+
+    <!-- SCENE 1: WELCOME -->
+    <section class="scene active" id="scene1">
+        <svg class="hk-logo" viewBox="0 0 100 100">
+            <!-- Hello Kitty Head SVG Shape -->
+            <path d="M30,40 Q30,20 50,20 Q70,20 70,40 Q90,40 90,60 Q90,80 70,80 L30,80 Q10,80 10,60 Q10,40 30,40" fill="white"/>
+            <path d="M60,25 Q75,10 90,25 L85,45 Q70,35 60,25" fill="#ff0044"/> <!-- Bow Left -->
+            <path d="M90,25 Q105,10 120,25 L115,45 Q100,35 90,25" fill="#ff0044" transform="translate(-25, 0)"/> <!-- Bow Right -->
+            <circle cx="40" cy="55" r="3" fill="black"/> <!-- Eye -->
+            <circle cx="60" cy="55" r="3" fill="black"/> <!-- Eye -->
+            <ellipse cx="50" cy="62" rx="4" ry="3" fill="#ffd700"/> <!-- Nose -->
+        </svg>
+        <div class="glass-card">
+            <h1>Hello, Gorgeous.</h1>
+            <p>A special digital experience crafted just for you. Ready to celebrate your magic?</p>
+            <button class="btn" onclick="nextScene(2)">Open My Greeting</button>
+        </div>
+    </section>
+
+    <!-- SCENE 2: THE HEARTFELT MESSAGE -->
+    <section class="scene" id="scene2">
+        <div class="glass-card">
+            <h1 style="font-size: 2.5rem;">To My Someone Special...</h1>
+            <div class="letter-text">
+                <p id="typing-text"></p>
+            </div>
+            <button class="btn" onclick="nextScene(3)">The Surprise</button>
+        </div>
+    </section>
+
+    <!-- SCENE 3: THE FINALE -->
+    <section class="scene" id="scene3">
+        <div class="cake-container">
+            <svg class="cake-svg" viewBox="0 0 100 100">
+                <rect x="20" y="60" width="60" height="30" rx="5" fill="#ffb2d1" />
+                <rect x="30" y="40" width="40" height="25" rx="5" fill="#ff85b2" />
+                <path d="M20,60 Q50,50 80,60" fill="white" opacity="0.3"/>
+                <!-- Candles -->
+                <rect x="48" y="25" width="4" height="15" fill="white" />
+                <circle id="flame" cx="50" cy="20" r="4" fill="#ffd700">
+                    <animate attributeName="r" values="4;5;4" dur="0.5s" repeatCount="indefinite" />
+                </circle>
+            </svg>
+        </div>
+        <h1 class="font-accent" style="margin-top: 30px;">Happy Birthday!</h1>
+        <p>May your 2026 be as bright and aesthetic as you are.</p>
+        <button class="btn" onclick="restart()">Relive the Magic</button>
+    </section>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Scene Switching Logic
+        let currentScene = 1;
+        function nextScene(sceneNum) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById(`scene${sceneNum}`).classList.add('active');
+            
+            if(sceneNum === 2) {
+                startTyping();
+            }
+            if(sceneNum === 3) {
+                startConfetti();
+            }
+        }
+
+        function restart() {
+            location.reload();
+        }
+
+        // Typing Effect
+        const message = "Today isn't just another day. It's the anniversary of the world getting a little bit brighter, a little more stylish, and a lot more beautiful because you're in it. Just like Hello Kitty, you bring joy and kindness everywhere you go. I hope this year brings you infinite smiles, aesthetic adventures, and all the love you deserve. Happy Birthday, my favorite human!";
+        let i = 0;
+        function startTyping() {
+            if (i < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(startTyping, 40);
+            }
+        }
+
+        // Floating Bows Generator
+        function createBows() {
+            const container = document.getElementById('bow-container');
+            const bowSvg = `<svg viewBox="0 0 100 100" fill="%23ffb2d1"><path d="M60,25 Q75,10 90,25 L85,45 Q70,35 60,25"/><path d="M90,25 Q105,10 120,25 L115,45 Q100,35 90,25" transform="translate(-25, 0)"/><circle cx="50" cy="35" r="5" fill="%23ff0044"/></svg>`;
+            
+            for(let i=0; i<15; i++) {
+                const bow = document.createElement('div');
+                bow.className = 'bow-svg';
+                bow.style.left = Math.random() * 100 + 'vw';
+                bow.style.top = '-50px';
+                bow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                bow.style.animationDelay = (Math.random() * 10) + 's';
+                bow.innerHTML = bowSvg;
+                container.appendChild(bow);
+            }
+        }
+        createBows();
+
+        // Confetti Canvas Logic
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        function startConfetti() {
+            for(let i=0; i<100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: i % 2 === 0 ? '#ffb2d1' : '#ff0044',
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y += p.speed;
+                p.angle += 1;
+                ctx.fillStyle = p.color;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle * Math.PI / 180);
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Resize Listener
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
